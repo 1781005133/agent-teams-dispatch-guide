@@ -1,0 +1,24 @@
+{
+  "host": {
+    "platform": "example-only",
+    "currentSession": false,
+    "routes": [
+      {"provider":"example","model":"routine","ordinaryEfforts":["medium","high"],"teamEfforts":["medium","high"]},
+      {"provider":"example","model":"flagship","ordinaryEfforts":["high"],"teamEfforts":["high"]}
+    ]
+  },
+  "profile": {
+    "version": 1,
+    "preference": "balanced",
+    "routes": [
+      {"provider":"example","model":"routine","efforts":["medium"],"group":"routine","policy":"routine"},
+      {"provider":"example","model":"routine","efforts":["high"],"group":"routine","policy":"disabled"},
+      {"provider":"example","model":"flagship","efforts":["high"],"group":"flagship","policy":"confirm"}
+    ]
+  },
+  "channel": "ordinary",
+  "task": {"id":"example-1","kind":"writing","writingTemplate":"fact_summary","writingEffort":"medium","started":false},
+  "mappings": {
+    "example/routine:medium":{"taskEligible":true,"mapping":{"writing":{"modelId":"fixture-writer-a"}}}
+  }
+}

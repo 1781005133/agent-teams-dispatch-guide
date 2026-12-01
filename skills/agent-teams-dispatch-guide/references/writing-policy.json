@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "lang": "zh-CN",
+  "comparisonKey": "leaderboard-model-id",
+  "compareWritingByEffort": false,
+  "unlistedWeight": 0,
+  "axes": {
+    "semantic": "语义辨析",
+    "evidence": "证据整合",
+    "intent": "意图推断",
+    "rules": "规则应用",
+    "expression": "文本表达",
+    "style": "文体适配",
+    "narrative": "叙事推进",
+    "completeness": "成稿完整度",
+    "speed": "可比的本机首次合格耗时"
+  },
+  "profiles": {
+    "fact_summary": {
+      "label": "资料整理／事实摘要",
+      "weights": {"semantic": 15, "evidence": 35, "intent": 5, "rules": 20, "expression": 5, "completeness": 5, "speed": 15},
+      "hardGates": ["关键结论能定位到原文", "不漏关键例外", "区分事实与推断"]
+    },
+    "directed_rewrite": {
+      "label": "定向改写／润色",
+      "weights": {"semantic": 15, "evidence": 10, "intent": 10, "rules": 20, "expression": 15, "style": 15, "completeness": 5, "speed": 10},
+      "hardGates": ["改措辞不改数字、承诺、专名或原意", "符合指定口吻"]
+    },
+    "multi_source_document": {
+      "label": "多源说明／方案／交付文档",
+      "weights": {"semantic": 10, "evidence": 25, "intent": 10, "rules": 15, "expression": 10, "style": 10, "completeness": 15, "speed": 5},
+      "hardGates": ["步骤、前置条件和结论齐全", "目标读者能直接使用"]
+    },
+    "creative_draft": {
+      "label": "创意文案／剧本／角色对白",
+      "weights": {"semantic": 5, "intent": 10, "rules": 10, "expression": 20, "style": 20, "narrative": 20, "completeness": 10, "speed": 5},
+      "hardGates": ["人设、设定和必写情节不丢"]
+    }
+  }
+}

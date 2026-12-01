@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/agent-teams-dispatch-guide/catalog.schema.json",
+  "title": "Agent Teams dispatch catalog snapshot",
+  "description": "Versioned leaderboard snapshot for offline dispatch scoring. Data only: it never grants host routes, efforts, accounts or permissions. Runtime field checks live in catalog.mjs; this file documents the same contract for reviewers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "snapshot", "tracks", "records", "mapping"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sourceUrl", "sourceKind", "siteVersion", "scoringRevision", "capturedAt", "redistribution", "synthetic"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" },
+        "sourceUrl": { "type": "string", "pattern": "^https?://" },
+        "sourceKind": { "enum": ["read-only-http", "local-export", "offline-fixture"] },
+        "siteVersion": { "type": ["string", "null"] },
+        "scoringRevision": { "type": ["string", "null"] },
+        "capturedAt": { "type": "string", "format": "date-time" },
+        "redistribution": { "enum": ["granted", "not-granted", "unknown"] },
+        "synthetic": { "type": "boolean" },
+        "note": { "type": "string", "maxLength": 512 }
+      }
+    },
+    "tracks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coding", "writing"],
+      "properties": {
+        "coding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["axes", "tierIsKey", "tierEnum"],
+          "properties": {
+            "axes": { "const": ["backend", "aesthetic", "knowledge", "frontend", "maintainability"] },
+            "tierIsKey": { "const": true },
+            "tierEnum": {
+              "description": "The standard, dispatch-relevant tiers. Other lowercase tokens the site publishes (e.g. 'default') are importable as literal values but never enter a host effort.",
+              "const": ["low", "medium", "high", "xhigh", "max"]
+            }
+          }
+        },
+        "writing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["axes", "tierIsKey", "tierEnum"],
+          "properties": {
+            "axes": { "const": ["semantic", "evidence", "intent", "rules", "expression", "style", "narrative", "completeness"] },
+            "tierIsKey": { "const": false },
+            "tierEnum": { "const": [] }
+          }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["track", "boardModelId", "tier", "axes", "metrics"],
+        "properties": {
+          "track": { "enum": ["coding", "writing"] },
+          "boardModelId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+ /:@-]{0,127}$" },
+          "tier": {
+            "description": "Coding keeps the site tier verbatim: the five dispatch-relevant tiers, or a literal non-standard token the site publishes (e.g. 'default', 'unknown'). Never renamed, recased or mapped onto the nearest standard tier. Writing is scored per model, so its tier is always null and is never a key.",
+            "type": ["string", "null"],
+            "pattern": "^([a-z][a-z0-9+_-]{0,31})?$"
+          },
+          "axes": {
+            "description": "Exactly the axes of the record's track. A finite 0-100 number or null for unknown; null is never zero.",
+            "type": "object"
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["cost", "speed"],
+            "properties": {
+              "cost": { "$ref": "#/$defs/metric" },
+              "speed": { "$ref": "#/$defs/metric" }
+            }
+          },
+          "note": { "type": "string", "maxLength": 512 }
+        }
+      }
+    },
+    "mapping": {
+      "description": "Explicit host-facing observation. Always data-only: landing here never authorizes a route or an effort.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorization", "records"],
+      "properties": {
+        "authorization": { "const": "data-only" },
+        "records": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["track", "boardModelId", "tier", "route", "effort", "hostValidation"],
+            "properties": {
+              "track": { "enum": ["coding", "writing"] },
+              "boardModelId": { "type": "string" },
+              "tier": { "type": ["string", "null"] },
+              "route": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}/[A-Za-z0-9][A-Za-z0-9_./:@-]{0,159}$" },
+              "effort": { "enum": ["low", "medium", "high", "xhigh", "max", "per-task"] },
+              "hostValidation": { "enum": ["unverified", "checked"] },
+              "checkedAt": { "type": "string", "format": "date-time" },
+              "note": { "type": "string", "maxLength": 512 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "metric": {
+      "description": "Comparable only against the same basis string. Never convert API list price into subscription quota or public tok/s into local first-pass latency.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["basis", "value"],
+      "properties": {
+        "basis": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "value": { "type": ["number", "null"] },
+        "unit": { "type": ["string", "null"], "maxLength": 64 },
+        "reference": { "type": ["string", "null"], "maxLength": 512 }
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "snapshot": {
+    "id": "fixture-offline-v1",
+    "sourceUrl": "https://example.invalid/offline-fixture-catalog.json",
+    "sourceKind": "offline-fixture",
+    "siteVersion": null,
+    "scoringRevision": null,
+    "capturedAt": "2026-11-24T09:21:52Z",
+    "redistribution": "not-granted",
+    "synthetic": true,
+    "note": "Invented rows for offline calculator tests only. Not a leaderboard export, not a route list, and not a re-hosting of any third-party score."
+  },
+  "tracks": {
+    "coding": {
+      "axes": ["backend", "aesthetic", "knowledge", "frontend", "maintainability"],
+      "tierIsKey": true,
+      "tierEnum": ["low", "medium", "high", "xhigh", "max"]
+    },
+    "writing": {
+      "axes": ["semantic", "evidence", "intent", "rules", "expression", "style", "narrative", "completeness"],
+      "tierIsKey": false,
+      "tierEnum": []
+    }
+  },
+  "records": [
+    {
+      "track": "coding",
+      "boardModelId": "fixture-sol-a",
+      "tier": "high",
+      "axes": { "backend": 64, "aesthetic": 27, "knowledge": 90, "frontend": 88, "maintainability": 52 },
+      "metrics": {
+        "cost": { "basis": "api-list-usd-per-1m-tokens", "value": 3.5, "unit": "USD per 1M tokens", "reference": "fixture price sheet, invented" },
+        "speed": { "basis": "public-tok-per-second", "value": 50, "unit": "tok/s", "reference": "fixture vendor page, invented" }
+      }
+    },
+    {
+      "track": "coding",
+      "boardModelId": "fixture-sol-b",
+      "tier": "high",
+      "axes": { "backend": 58, "aesthetic": 30, "knowledge": 85, "frontend": 76, "maintainability": 48 },
+      "metrics": {
+        "cost": { "basis": "api-list-usd-per-1m-tokens", "value": 1.2, "unit": "USD per 1M tokens", "reference": "fixture price sheet, invented" },
+        "speed": { "basis": "public-tok-per-second", "value": 95, "unit": "tok/s", "reference": "fixture vendor page, invented" }
+      }
+    },
+    {
+      "track": "coding",
+      "boardModelId": "fixture-astra-a",
+      "tier": "xhigh",
+      "axes": { "backend": 66, "aesthetic": null, "knowledge": 95, "frontend": 84, "maintainability": 75 },
+      "metrics": {
+        "cost": null,
+        "speed": { "basis": "public-tok-per-second", "value": 43, "unit": "tok/s", "reference": "fixture vendor page, invented" }
+      },
+      "note": "Aesthetic sub-score unknown on the fixture; kept null instead of zero."
+    },
+    {
+      "track": "coding",
+      "boardModelId": "fixture-flash-a",
+      "tier": "low",
+      "axes": { "backend": 41, "aesthetic": 18, "knowledge": 72, "frontend": 54, "maintainability": 44 },
+      "metrics": {
+        "cost": { "basis": "subscription-backed-flat-quota", "value": null, "unit": null, "reference": "fixture: quota-based, no per-token price" },
+        "speed": { "basis": "public-tok-per-second", "value": 126, "unit": "tok/s", "reference": "fixture vendor page, invented" }
+      },
+      "note": "Cost basis differs from the other fixtures on purpose: it cannot be compared with an API list price."
+    },
+    {
+      "track": "writing",
+      "boardModelId": "fixture-writer-a",
+      "tier": null,
+      "axes": { "semantic": 78, "evidence": 62, "intent": 72, "rules": 70, "expression": 80, "style": 76, "narrative": 74, "completeness": 71 },
+      "metrics": { "cost": null, "speed": null },
+      "note": "Writing is scored per model in the fixture, so the tier is null and never a key."
+    },
+    {
+      "track": "writing",
+      "boardModelId": "fixture-writer-b",
+      "tier": null,
+      "axes": { "semantic": 74, "evidence": 66, "intent": 70, "rules": 68, "expression": 72, "style": 70, "narrative": null, "completeness": 73 },
+      "metrics": {
+        "cost": { "basis": "api-list-usd-per-1m-tokens", "value": 0.9, "unit": "USD per 1M tokens", "reference": "fixture price sheet, invented" },
+        "speed": null
+      },
+      "note": "Narrative unknown on the fixture; a weighted narrative axis must not rank this row by borrowing another tier."
+    }
+  ],
+  "mapping": {
+    "authorization": "data-only",
+    "records": [
+      {
+        "track": "coding",
+        "boardModelId": "fixture-sol-a",
+        "tier": "high",
+        "route": "example-provider/fixture-sol-a",
+        "effort": "high",
+        "hostValidation": "unverified",
+        "note": "Fixture host route. Comparing this file never proves the host accepts it."
+      },
+      {
+        "track": "coding",
+        "boardModelId": "fixture-astra-a",
+        "tier": "xhigh",
+        "route": "example-provider/fixture-astra-a",
+        "effort": "xhigh",
+        "hostValidation": "checked",
+        "checkedAt": "2026-11-24T09:00:00+08:00",
+        "note": "Fixture example of a recorded host check; the timestamp is invented."
+      },
+      {
+        "track": "coding",
+        "boardModelId": "fixture-flash-a",
+        "tier": "low",
+        "route": "example-provider/fixture-flash-a",
+        "effort": "low",
+        "hostValidation": "unverified"
+      },
+      {
+        "track": "writing",
+        "boardModelId": "fixture-writer-a",
+        "tier": null,
+        "route": "example-provider/fixture-writer-a",
+        "effort": "per-task",
+        "hostValidation": "unverified",
+        "note": "Writing scores never pick the effort; the task difficulty does."
+      }
+    ]
+  }
+}

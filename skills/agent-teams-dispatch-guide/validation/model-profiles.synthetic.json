@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    {
+      "route": "example-provider/fifth-model",
+      "effort": "high",
+      "axes": {
+        "backend": 91,
+        "aesthetic": null,
+        "knowledge": 84,
+        "frontend": 94.5,
+        "maintainability": 81
+      },
+      "provenance": {
+        "source": "Synthetic test fixture (no real model or benchmark)",
+        "reference": "fixture:fifth-model/high",
+        "revision": "synthetic-v1",
+        "method": "Invented values for testing; aesthetic intentionally unmeasured."
+      }
+    }
+  ]
+}

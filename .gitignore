@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+.dsh/
+.agent-teams/
+/backups/
+/dist/
+/release-output/
+*.log
+*.zip
+*.receipt.json
+/profile.json
+/manual.md
+/catalog.json
+/catalog.prev.json

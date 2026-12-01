@@ -1,0 +1,61 @@
+{
+  "_comment": "Original minimal synthetic fixture. Its shape mirrors what the site's own client bundle reads, so the normalizer can be regression-tested offline. No values here come from the real board; ids are invented.",
+  "coding": {
+    "snapshot": {
+      "batch_id": "fixture-batch-0001",
+      "published_at": "2026-01-02T03:04:05.000Z",
+      "generated_at": "2026-01-02T02:00:00+00:00",
+      "entries": [
+        {"candidate_id": "conn-a:model-alpha:high", "connection_id": "conn-a", "model_id": "model-alpha", "reasoning_effort": "high", "backend_score": 60, "frontend_score": 80, "knowledge_score": 95, "aesthetic_score": 24, "maintainability_score": 55, "overall_score": 66, "score_policy": "five-axis"},
+        {"candidate_id": "conn-a:model-alpha:low", "connection_id": "conn-a", "model_id": "model-alpha", "reasoning_effort": "low", "backend_score": 40, "frontend_score": 60, "knowledge_score": 85, "aesthetic_score": 20, "maintainability_score": 45, "overall_score": 55, "score_policy": "five-axis"},
+        {"candidate_id": "conn-b:model-beta:max", "connection_id": "conn-b", "model_id": "model-beta", "reasoning_effort": "max", "backend_score": 65, "frontend_score": 83, "knowledge_score": 90, "aesthetic_score": 36, "maintainability_score": 75, "overall_score": 72, "score_policy": "five-axis"},
+        {"candidate_id": "conn-b:model-beta:default", "connection_id": "conn-b", "model_id": "model-beta", "reasoning_effort": "default", "backend_score": 58, "frontend_score": 70, "knowledge_score": 80, "aesthetic_score": 30, "maintainability_score": 60, "overall_score": 61, "score_policy": "five-axis"},
+        {"candidate_id": "conn-c:model-gamma:high", "connection_id": "conn-c", "model_id": "model-gamma", "reasoning_effort": "high", "backend_score": 70, "frontend_score": 66, "knowledge_score": 88, "aesthetic_score": 50, "maintainability_score": 62, "overall_score": 70, "score_policy": "five-axis"},
+        {"candidate_id": "conn-d:model-gamma:high", "connection_id": "conn-d", "model_id": "model-gamma", "reasoning_effort": "high", "backend_score": 71, "frontend_score": 67, "knowledge_score": 89, "aesthetic_score": 51, "maintainability_score": 63, "overall_score": 71, "score_policy": "five-axis"},
+        {"candidate_id": "conn-e:model-hidden:high", "connection_id": "conn-e", "model_id": "model-hidden", "reasoning_effort": "high", "backend_score": 50, "frontend_score": 50, "knowledge_score": 50, "aesthetic_score": 50, "maintainability_score": 50, "overall_score": 50, "score_policy": "five-axis"},
+        {"candidate_id": "external-product-fixture-0001", "connection_id": "fixture-bot", "model_id": "fixture-bot", "reasoning_effort": "unknown", "backend_score": 65, "frontend_score": 31, "knowledge_score": 95, "aesthetic_score": 68, "maintainability_score": 59, "overall_score": 66, "score_policy": "five-axis", "product_kind": "bot", "productEvaluation": {"schema_version": 1, "kind": "external_product_evaluation", "product_id": "fixture-bot", "model_id": null, "reasoning_effort": null}}
+      ]
+    },
+    "hiddenModelIds": ["model-hidden"],
+    "metrics": {
+      "conn-a:model-alpha:high": {
+        "overall": {"cost_coverage": "estimated", "estimated_api_cost_usd": 10.5},
+        "frontend": {"output_speed": {"status": "measured", "method": "fixture_stream_v1", "tokens_per_second": 50.5, "source_result_id": "result-fixture-1"}}
+      },
+      "conn-a:model-alpha:low": {
+        "overall": {"cost_coverage": "estimated", "estimated_api_cost_usd": 2.5},
+        "frontend": {"output_speed": {"status": "measured", "method": "fixture_stream_v1", "tokens_per_second": 48, "source_result_id": "result-fixture-2"}}
+      },
+      "conn-b:model-beta:max": {
+        "overall": {"cost_coverage": "complete", "estimated_api_cost_usd": 3.25},
+        "frontend": {"output_speed": {"status": "unavailable", "tokens_per_second": null}}
+      },
+      "conn-b:model-beta:default": {
+        "overall": {"cost_coverage": "unknown", "estimated_api_cost_usd": null}
+      },
+      "conn-c:model-gamma:high": {
+        "overall": {"cost_coverage": "estimated", "estimated_api_cost_usd": 1.5}
+      },
+      "conn-d:model-gamma:high": {
+        "overall": {"cost_coverage": "estimated", "estimated_api_cost_usd": 2.5}
+      }
+    },
+    "scoringRelease": {"release_id": "fixture-scoring-v1", "policy_id": "fixture-policy-v1", "cost_policy_id": "fixture-cost-v1"}
+  },
+  "writing": {
+    "board_id": "writing",
+    "published_at": "2026-01-03T04:05:06+00:00",
+    "revision": "fixture-writing-rev-1",
+    "schema_version": 1,
+    "rows": [
+      {"configuration_id": "fixture-cfg-a1", "cycle_id": "zh-writing-22-v1-api-v1-action-feedback-50-50-v3", "display_name": "Writer A", "model_id": "writer-a", "operation_sequence": 0, "reasoning_effort": "max", "score_origin": "reviewed_result",
+       "summary": {"score": 80, "axes": {"understanding": {"score": 78}, "output": {"score": 82}}, "subaxes": {"语义与事实": {"score": 78}, "材料综合与取舍": {"score": 62}, "意图与语境": {"score": 72}, "指令与边界": {"score": 70}, "中文表达": {"score": 80}, "文体与场景适配": {"score": 76}, "结构与推进": {"score": 74}, "内容完成度": {"score": 71}}}},
+      {"configuration_id": "fixture-cfg-a2", "cycle_id": "zh-writing-22-v1-api-v1-action-feedback-50-50-v3", "display_name": "Writer A", "model_id": "writer-a", "operation_sequence": 0, "reasoning_effort": "high", "score_origin": "reviewed_result",
+       "summary": {"score": 70, "axes": {"understanding": {"score": 68}, "output": {"score": 72}}, "subaxes": {"语义与事实": {"score": 68}, "材料综合与取舍": {"score": 52}, "意图与语境": {"score": 62}, "指令与边界": {"score": 60}, "中文表达": {"score": 70}, "文体与场景适配": {"score": 66}, "结构与推进": {"score": 64}, "内容完成度": {"score": 61}}}},
+      {"configuration_id": "fixture-cfg-b1", "cycle_id": "zh-writing-22-v1-api-v1-action-feedback-50-50-v3", "display_name": "Writer B", "model_id": "writer-b", "operation_sequence": 0, "reasoning_effort": "default", "score_origin": "local_sol_max_review",
+       "summary": {"score": 74, "axes": {"understanding": {"score": 74}, "output": {"score": 74}}, "subaxes": {"语义与事实": {"score": 74}, "材料综合与取舍": {"score": 66}, "意图与语境": {"score": 70}, "指令与边界": {"score": 68}, "中文表达": {"score": 72}, "文体与场景适配": {"score": 70}, "结构与推进": null, "内容完成度": {"score": 73}}}},
+      {"configuration_id": "fixture-cfg-old", "cycle_id": "fixture-superseded-cycle", "display_name": "Writer C", "model_id": "writer-c", "operation_sequence": 0, "reasoning_effort": "max", "score_origin": "reviewed_result",
+       "summary": {"score": 60, "axes": {"understanding": {"score": 60}, "output": {"score": 60}}, "subaxes": {"语义与事实": {"score": 60}, "材料综合与取舍": {"score": 60}, "意图与语境": {"score": 60}, "指令与边界": {"score": 60}, "中文表达": {"score": 60}, "文体与场景适配": {"score": 60}, "结构与推进": {"score": 60}, "内容完成度": {"score": 60}}}}
+    ]
+  }
+}
